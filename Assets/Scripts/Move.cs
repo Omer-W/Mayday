@@ -48,6 +48,16 @@ public class Move : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        bool holdingShift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+
+        if (holdingShift)
+        {
+            moveSpeed = 14;
+        }
+        else
+        {
+            moveSpeed = 7;
+        }
         grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround);
         myInput();
         speedControl();
